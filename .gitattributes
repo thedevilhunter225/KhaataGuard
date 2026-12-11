@@ -1,0 +1,8 @@
+* text=auto
+*.js text eol=lf
+*.mjs text eol=lf
+docs/** linguist-generated=true
+*.mp3 binary
+*.gz binary
+*.woff2 binary
+*.png binary

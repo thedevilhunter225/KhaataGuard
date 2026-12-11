@@ -1,0 +1,400 @@
+/* Voice and manual entries use the same action cues throughout. */
+:is(.ledger-entry, .command-entry) .credit {
+  --action: #a24610;
+  --soft: #fff6ee;
+  --tint: #ffe6d2;
+  --edge: #da7939;
+}
+:is(.ledger-entry, .command-entry) .payment {
+  --action: #05674f;
+  --soft: #effbf6;
+  --tint: #d1f4e5;
+  --edge: #149673;
+}
+:is(.ledger-entry, .command-entry) .entry-glyph {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  border-radius: 10px;
+  color: var(--action);
+  background: var(--tint);
+  flex: none;
+}
+.command-entry .speech-strip,
+.command-entry .speech-strip > div,
+.command-entry .speech-privacy,
+.ledger-entry .entry-amount-label,
+.ledger-entry .entry-transcript {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.command-entry .speech-strip {
+  background: var(--deep);
+  color: white;
+  justify-content: space-between;
+  padding: 15px 16px;
+  border-radius: 15px;
+  font-size: 15px;
+}
+.command-entry .speech-strip .wave {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  gap: 2px;
+}
+.command-entry .speech-strip .wave i {
+  display: block;
+  width: 2px;
+  background: #ffda6b;
+  border-radius: 2px;
+}
+.command-entry .live .wave i {
+  animation: voice-pulse 0.6s ease-in-out infinite alternate;
+}
+@keyframes voice-pulse {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1.15);
+  }
+}
+.command-entry .speech-strip button {
+  padding: 8px 13px;
+  min-height: 40px;
+  border-radius: 11px;
+  background: #ffdb70;
+  color: #123629;
+  font-size: 14px;
+  gap: 7px;
+}
+.command-entry .speech-strip button:focus-visible {
+  outline-color: white;
+}
+.command-entry .live button {
+  background: white;
+}
+.command-entry .speech-privacy {
+  align-items: flex-start;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 10px 0 16px;
+  gap: 6px;
+  color: var(--muted);
+}
+.command-entry .speech-privacy svg {
+  margin-top: 2px;
+}
+.command-entry .notice {
+  margin: 10px 0 14px;
+}
+.command-entry .command-examples {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 9px;
+}
+.command-entry .command-examples p {
+  font-size: 14px;
+  font-weight: 700;
+}
+.command-examples .example {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  width: 100%;
+  background: white;
+  border: 1px solid var(--line);
+  padding: 11px 13px;
+  border-radius: 12px;
+  gap: 12px;
+  text-align: start;
+}
+.command-examples .example:is(:focus-visible, :hover) {
+  background: var(--soft);
+  border-color: var(--edge);
+}
+.command-examples .example strong {
+  display: block;
+  font-size: 13px;
+  color: var(--action);
+}
+.command-examples .example bdi {
+  font-size: 14px;
+  font-weight: 550;
+}
+.command-examples .example .next {
+  margin-inline-start: auto;
+  color: var(--muted);
+}
+.ledger-entry.stack {
+  gap: 15px;
+}
+.ledger-entry .entry-transcript {
+  background: #f2f6f5;
+  padding: 11px 14px;
+  font-size: 14px;
+  text-align: start;
+  font-weight: 550;
+  border-radius: 12px;
+}
+.ledger-entry .entry-transcript .edit-transcript {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 750;
+  margin-inline-start: auto;
+}
+.ledger-entry .entry-transcript:hover .edit-transcript {
+  text-decoration: underline;
+}
+.ledger-entry .entry-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.ledger-entry .entry-options button {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 9px;
+  border: 1px solid #d6e0db;
+  border-radius: 12px;
+  padding: 13px 11px;
+  font-size: 14px;
+  text-align: start;
+  line-height: 1.45;
+}
+.ledger-entry .entry-options button:hover {
+  border-color: var(--edge);
+}
+.ledger-entry .entry-options button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 0.5px var(--edge);
+  background: var(--soft);
+  border-color: var(--edge);
+  color: var(--action);
+}
+.ledger-entry .entry-options button[aria-pressed='false'] .entry-glyph {
+  background: #f2f6f5;
+  color: var(--muted);
+}
+.ledger-entry .entry-options small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+.ledger-entry .entry-options button[aria-pressed='true'] small {
+  color: var(--action);
+}
+.ledger-entry .entry-amount-label {
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.ledger-entry .entry-amount-label button {
+  min-height: 36px;
+  margin-block: -8px;
+  font-size: 13px;
+  font-weight: 750;
+  color: var(--green);
+}
+.ledger-entry .entry-amount-label button:hover {
+  text-decoration: underline;
+}
+.ledger-entry .entry-currency {
+  position: relative;
+}
+.ledger-entry .entry-currency > span {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: var(--muted);
+  font-weight: 700;
+  pointer-events: none;
+}
+.ledger-entry .amount-field {
+  font-size: 21px;
+  font-weight: 750;
+  padding: 8px 13px 8px 44px;
+  min-height: 48px;
+}
+.ledger-entry .amount-field::placeholder {
+  font-size: inherit;
+}
+.ledger-entry .amount-field[aria-invalid='true'] {
+  border-color: #c13929;
+}
+.ledger-entry .entry-balance {
+  background: #f5f8f7;
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+.ledger-entry .entry-balance small {
+  font-size: 13px;
+  display: block;
+  font-weight: 600;
+  color: var(--muted);
+}
+.ledger-entry .entry-balance strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 19px;
+  font-weight: 750;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.ledger-entry .entry-balance .money {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ledger-entry .entry-balance .next {
+  color: var(--muted);
+}
+.ledger-entry .entry-balance > div:last-child {
+  text-align: end;
+}
+.ledger-entry .entry-balance > div:last-child strong {
+  color: var(--action);
+}
+[dir='rtl'] .ledger-entry .entry-options button,
+[dir='rtl'] .command-examples .example bdi {
+  line-height: 1.85;
+}
+@media (max-width: 475px) {
+  .command-entry .speech-strip {
+    font-size: 14px;
+    padding: 12px;
+  }
+  .command-entry .speech-strip button {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+  .command-entry .speech-strip .wave {
+    display: none;
+  }
+  .command-entry .command-examples {
+    margin-top: 16px;
+    padding-top: 12px;
+  }
+  .command-examples .example {
+    padding: 10px;
+    gap: 8px;
+  }
+  .command-examples .example bdi {
+    font-size: 13px;
+  }
+  .ledger-entry.stack {
+    gap: 12px;
+  }
+  .ledger-entry .entry-options {
+    gap: 8px;
+  }
+  .ledger-entry .entry-options button {
+    font-size: 13px;
+    padding: 10px 5px;
+    gap: 4px;
+    text-align: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+  .ledger-entry .entry-options small {
+    font-size: 11.5px;
+  }
+  .ledger-entry .entry-options .entry-glyph {
+    height: 23px;
+    width: 23px;
+    border-radius: 7px;
+  }
+  .ledger-entry .entry-options svg {
+    width: 17px;
+  }
+  .ledger-entry .entry-balance {
+    padding: 12px;
+    gap: 6px;
+  }
+  .ledger-entry .entry-balance small {
+    font-size: 12px;
+  }
+  .ledger-entry .entry-balance strong {
+    font-size: 17px;
+  }
+  .ledger-entry .entry-amount-label button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .command-entry .speech-strip {
+    padding: 9px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .command-entry .speech-strip button {
+    font-size: 12px;
+    gap: 4px;
+    padding: 8px;
+  }
+  .ledger-entry .entry-options button {
+    font-size: 12px;
+  }
+  .ledger-entry .entry-options small {
+    font-size: 11px;
+    letter-spacing: -0.025em;
+  }
+  .ledger-entry .entry-balance {
+    padding: 10px 8px;
+    gap: 4px;
+  }
+  .ledger-entry .entry-balance small {
+    font-size: 11px;
+  }
+  .ledger-entry .entry-balance strong {
+    font-size: 15px;
+  }
+}
+
+@media (max-height: 720px) {
+  .ledger-entry.stack {
+    gap: 10px;
+  }
+  .ledger-entry .entry-transcript {
+    padding-block: 7px;
+  }
+  .ledger-entry .entry-options button {
+    padding-block: 7px;
+  }
+  .ledger-entry .entry-balance {
+    padding-block: 9px;
+  }
+  .ledger-entry label > input,
+  .ledger-entry label > select {
+    padding-block: 8px;
+    margin-top: 3px;
+    min-height: 42px;
+  }
+  .ledger-entry .entry-amount-label {
+    margin-bottom: 3px;
+  }
+  .ledger-entry .amount-field {
+    padding-block: 5px;
+    min-height: 44px;
+  }
+  .ledger-entry .primary {
+    min-height: 46px;
+  }
+  .command-entry .speech-privacy {
+    margin-block: 8px 12px;
+  }
+  .command-entry .command-examples {
+    margin-top: 12px;
+    padding-top: 10px;
+    gap: 6px;
+  }
+}

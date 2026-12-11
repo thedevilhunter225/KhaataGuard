@@ -1,0 +1,18 @@
+KhaataGuard
+
+Extract the whole project. Open a terminal in the folder containing package.json.
+With Node.js 24 installed, run
+
+    npm start
+
+Open http://127.0.0.1:3000 in Chrome. No npm install is needed.
+
+Try “Ali ke 450 rupay chawal ke likh do” and save the draft.
+Then choose Try a sample receipt → Easypaisa for the red Urdu alert.
+Without a microphone, tap the example under Tap to speak to try a draft.
+Select اردو for the Urdu interface or the speaker icon to mute audio.
+Open a name under Customers to record a payment and check the new balance.
+Use the shop icon to switch from fictional demo data to your own ledger.
+
+See README.md for GitHub Pages setup, privacy limits and testing.
+Always confirm a transfer in your own wallet before releasing goods.

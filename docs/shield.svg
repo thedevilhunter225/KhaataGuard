@@ -1,0 +1,7 @@
+<svg width="42" height="46" viewBox="0 0 42 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="shield" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#0e9471"/><stop offset="1" stop-color="#00644e"/></linearGradient></defs>
+<path d="M18.5 1.4q2.5-.9 5 0l15 5.4Q41 7.8 41 10v10.5C41 33 30.1 41 23 44.2a5 5 0 0 1-4 0C11.9 41 1 33 1 20.5V10Q1 7.8 3.5 6.8Z" fill="url(#shield)"/>
+<path d="M9 13.7q4.8 0 10.7 3.6v14Q14.9 28 9 27.6Z" fill="#edfff9"/>
+<path d="M33 13.7q-4.8 0-10.7 3.6v14Q27.1 28 33 27.6Z" fill="#ffcf55"/>
+<path d="m12 11 8.9 3.4 9.1-3.4" stroke="#ffffff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
